@@ -1,0 +1,185 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f0f2f5;
+  color: #1a1a2e;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+.container {
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-align: center;
+  color: #1a1a2e;
+}
+
+h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6b7280;
+  margin-bottom: 1rem;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+/* Form fields */
+.field { display: flex; flex-direction: column; gap: 0.4rem; }
+.field label { font-size: 0.9rem; font-weight: 500; color: #374151; }
+
+.input-prefix {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  transition: border-color 0.15s;
+}
+.input-prefix:focus-within { border-color: #4f46e5; }
+.input-prefix span {
+  padding: 0 0.6rem;
+  color: #6b7280;
+  font-size: 0.95rem;
+  background: #f9fafb;
+  border-right: 1.5px solid #d1d5db;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+}
+.input-prefix input {
+  border: none;
+  outline: none;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.95rem;
+  width: 100%;
+  background: transparent;
+}
+
+input[type="text"], input[type="number"] { font-size: 0.95rem; }
+
+/* Expense rows */
+.expense-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 0.6rem;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+.expense-row input[type="text"] {
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.expense-row input[type="text"]:focus { border-color: #4f46e5; }
+
+.btn-remove {
+  background: none;
+  border: none;
+  color: #9ca3af;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.3rem;
+  border-radius: 6px;
+  line-height: 1;
+  transition: color 0.15s, background 0.15s;
+}
+.btn-remove:hover { color: #ef4444; background: #fef2f2; }
+
+.btn-add {
+  margin-top: 0.4rem;
+  background: none;
+  border: 1.5px dashed #d1d5db;
+  border-radius: 8px;
+  padding: 0.55rem 1rem;
+  font-size: 0.9rem;
+  color: #6b7280;
+  cursor: pointer;
+  width: 100%;
+  transition: border-color 0.15s, color 0.15s;
+}
+.btn-add:hover { border-color: #4f46e5; color: #4f46e5; }
+
+/* Submit / nav button */
+.btn-submit {
+  display: block;
+  width: 100%;
+  padding: 0.85rem;
+  background: #4f46e5;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.btn-submit:hover { background: #4338ca; }
+
+/* Summary table */
+.summary-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.summary-table td { padding: 0.55rem 0; }
+.summary-table td.amount { text-align: right; font-variant-numeric: tabular-nums; }
+
+.income-row td { font-weight: 600; font-size: 1rem; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.75rem; }
+
+.section-header td {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6b7280;
+  padding-top: 0.9rem;
+}
+
+.expense-item td { color: #374151; }
+.expense-item:last-of-type td { padding-bottom: 0.75rem; }
+
+.total-row td {
+  font-weight: 600;
+  border-top: 1.5px solid #e5e7eb;
+  padding-top: 0.65rem;
+}
+
+.no-expenses { color: #9ca3af; font-style: italic; padding: 0.5rem 0; }
+
+/* Balance card */
+.balance-card { text-align: center; padding: 2rem 1.5rem; }
+
+.under-budget { border-left: 4px solid #10b981; }
+.over-budget  { border-left: 4px solid #ef4444; }
+.balanced     { border-left: 4px solid #f59e0b; }
+
+.balance-label { font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; }
+
+.balance-amount {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0.4rem 0;
+  font-variant-numeric: tabular-nums;
+}
+.under-budget .balance-amount { color: #10b981; }
+.over-budget  .balance-amount { color: #ef4444; }
+.balanced     .balance-amount { color: #f59e0b; }
+
+.balance-note { font-size: 0.9rem; color: #6b7280; }

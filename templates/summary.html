@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budget Summary</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Budget Summary</h1>
+
+    <section class="card">
+      <table class="summary-table">
+        <tbody>
+          <tr class="income-row">
+            <td>Monthly Income</td>
+            <td class="amount">${{ "%.2f"|format(income) }}</td>
+          </tr>
+
+          {% if expenses %}
+          <tr class="section-header">
+            <td colspan="2">Expenses</td>
+          </tr>
+          {% for category, amount in expenses %}
+          <tr class="expense-item">
+            <td>{{ category }}</td>
+            <td class="amount">${{ "%.2f"|format(amount) }}</td>
+          </tr>
+          {% endfor %}
+          <tr class="total-row">
+            <td>Total Expenses</td>
+            <td class="amount">${{ "%.2f"|format(total_expenses) }}</td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="2" class="no-expenses">No expenses entered.</td>
+          </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card balance-card {% if balance < 0 %}over-budget{% elif balance == 0 %}balanced{% else %}under-budget{% endif %}">
+      {% if balance < 0 %}
+        <div class="balance-label">Over Budget By</div>
+        <div class="balance-amount">${{ "%.2f"|format(balance|abs) }}</div>
+        <div class="balance-note">You are spending more than you earn.</div>
+      {% elif balance == 0 %}
+        <div class="balance-label">Remaining Balance</div>
+        <div class="balance-amount">$0.00</div>
+        <div class="balance-note">Your budget is exactly balanced.</div>
+      {% else %}
+        <div class="balance-label">Remaining Balance</div>
+        <div class="balance-amount">${{ "%.2f"|format(balance) }}</div>
+        <div class="balance-note">{{ "%.1f"|format(pct_remaining) }}% of your income is unallocated.</div>
+      {% endif %}
+    </section>
+
+    <a href="/" class="btn-submit">Start Over</a>
+  </div>
+</body>
+</html>
